@@ -25,9 +25,7 @@ const Notice = () => {
 		},
 	];
 
-	if (device === 'mobile') {
-		return <div>NOTICE MOBILE</div>;
-	} else {
+	{
 		return (
 			<Stack className={'notice-content'}>
 				<span className={'title'}>📢 {t('Notice')}</span>

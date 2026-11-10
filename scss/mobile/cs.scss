@@ -1,0 +1,78 @@
+// Phone layout for the Help centre (/cs). It reuses the PC markup and styles
+// (scoped to #pc-wrap, #mobile-wrap); this file only shrinks and stacks them.
+#mobile-wrap .cs-page {
+	padding: 24px 0 40px;
+	.container {
+		width: 100%;
+		padding: 0 16px;
+		.cs-main-info {
+			flex-direction: column;
+			align-items: center;
+			gap: 14px;
+			padding: 8px 0 20px;
+			margin-bottom: 8px;
+			min-height: 0;
+			height: auto;
+			.info .main-title {
+				font-size: 28px;
+			}
+			.info .sub-title {
+				font-size: 14px;
+				text-align: center;
+				margin-top: 12px;
+			}
+			.btns {
+				width: 100%;
+				flex-direction: row;
+				gap: 10px;
+				div {
+					flex: 1;
+					width: auto;
+					min-width: 0;
+					height: auto;
+					padding: 12px 10px;
+					justify-content: center;
+					font-size: 15px;
+				}
+			}
+		}
+		.cs-content {
+			.title {
+				font-size: 24px;
+			}
+			.notice-content .main {
+				.top {
+					padding: 16px;
+				}
+				.bottom .notice-card {
+					padding: 16px;
+					gap: 10px;
+					flex-wrap: wrap;
+					.notice-number {
+						width: 32px;
+					}
+					.notice-title {
+						flex-basis: calc(100% - 50px);
+					}
+					.notice-date {
+						margin-left: 42px;
+					}
+				}
+			}
+			.faq-content {
+				.categories {
+					gap: 8px;
+					div {
+						min-width: 0;
+						flex: 1 1 calc(50% - 8px);
+					}
+				}
+				.wrap .question .MuiAccordionSummary-root,
+				.wrap .answer {
+					padding-left: 12px !important;
+					padding-right: 12px !important;
+				}
+			}
+		}
+	}
+}
