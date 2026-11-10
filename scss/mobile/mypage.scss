@@ -94,7 +94,7 @@
 				align-self: flex-start;
 			}
 		}
-		.small-input-box {
+		.top-box .small-input-box {
 			flex-direction: column;
 			gap: 16px;
 			.input-box {
@@ -104,15 +104,15 @@
 				}
 			}
 		}
-		.address-box input,
-		.about-me-box textarea {
+		.top-box .address-box input,
+		.top-box .about-me-box textarea {
 			width: 100% !important;
 		}
-		.address-box,
-		.about-me-box {
+		.top-box .address-box,
+		.top-box .about-me-box {
 			width: 100%;
 		}
-		.about-me-box .update-button,
+		.top-box .about-me-box .update-button,
 		.bottom-box .change-password {
 			width: 100%;
 		}
