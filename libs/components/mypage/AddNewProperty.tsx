@@ -230,9 +230,7 @@ const AddProperty = ({ initialValues, ...props }: any) => {
 		router.back();
 	}
 
-	if (device === 'mobile') {
-		return <div>ADD NEW PROPERTY MOBILE PAGE</div>;
-	} else {
+	{
 		return (
 			<div id="add-property-page">
 				<Stack className="main-title-box">

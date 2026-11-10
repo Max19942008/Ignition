@@ -39,9 +39,7 @@ const RecentlyVisited: NextPage = () => {
 		setSearchVisited({ ...searchVisited, page: value });
 	};
 
-	if (device === 'mobile') {
-		return <div>MOTOPRESTO MY FAVORITES MOBILE</div>;
-	} else {
+	{
 		return (
 			<div id="my-favorites-page">
 				<Stack className="main-title-box">

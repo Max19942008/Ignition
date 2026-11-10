@@ -108,10 +108,7 @@ const MyProfile: NextPage = ({ initialValues, ...props }: any) => {
 		}
 	};
 
-	if (device === 'mobile') {
-		return <>MY PROFILE PAGE MOBILE</>;
-	} else
-		return (
+	return (
 			<div id="my-profile-page">
 				<Stack className="main-title-box">
 					<Stack className="right-box">

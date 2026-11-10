@@ -1,0 +1,216 @@
+// Phone layout for the "My page" sections. The sections reuse the PC markup and
+// styles (scoped to #pc-wrap, #mobile-wrap); this file only stacks the wide rows.
+#mobile-wrap {
+	#my-page {
+		.container {
+			width: 100%;
+			padding: 0 16px;
+		}
+		.my-page .back-frame .main-config,
+		.my-page .back-frame .main-config .list-config {
+			width: 100%;
+			min-width: 0;
+			margin: 0;
+		}
+	}
+
+	// Common section header: title on top, counters / button under it.
+	#my-profile-page,
+	#my-favorites-page,
+	#my-property-page,
+	#my-articles-page,
+	#write-article-page,
+	#member-follows-page,
+	#add-property-page {
+		width: 100%;
+		min-width: 0;
+		.main-title-box {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 12px;
+			height: auto;
+			padding: 0 0 16px;
+			.right-box,
+			.left-header {
+				width: 100%;
+			}
+			.right-box .main-title,
+			.left-header .right-box .main-title,
+			.main-title {
+				font-size: 24px;
+			}
+			.header-right {
+				width: 100%;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				gap: 10px;
+			}
+		}
+	}
+
+	// ---- My profile ----
+	#my-profile-page {
+		.top-box,
+		.bottom-box {
+			width: 100%;
+			padding: 20px 16px;
+		}
+		.top-box .photo-box .image-big-box {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 16px;
+		}
+		.small-input-box {
+			flex-direction: column;
+			gap: 16px;
+			.input-box {
+				width: 100%;
+			}
+		}
+		.address-box,
+		.about-me-box {
+			width: 100%;
+		}
+		.about-me-box .update-button,
+		.bottom-box .change-password {
+			width: 100%;
+		}
+		.bottom-box .bottom-inner-box {
+			flex-direction: column;
+			gap: 16px;
+			.new-password-box {
+				width: 100%;
+			}
+		}
+	}
+
+	// ---- Favourites / recently visited / my bikes / my parts: card rows ----
+	#my-favorites-page .favorites-list-box,
+	#my-property-page .list-box {
+		.card-config,
+		.property-card-box {
+			min-height: 0;
+			max-height: none;
+			height: auto;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 12px;
+			.image-section,
+			.image-section .image-box {
+				width: 100%;
+			}
+			.image-section .image-box {
+				height: 190px;
+			}
+			.content-section,
+			.actions-section,
+			.price-section {
+				width: 100%;
+				min-width: 0;
+				align-items: flex-start;
+				text-align: left;
+			}
+			.actions-section {
+				flex-direction: row;
+				justify-content: space-between;
+				align-items: center;
+				flex-wrap: wrap;
+				gap: 10px;
+			}
+		}
+	}
+	#my-favorites-page .favorites-list-box {
+		flex-direction: column;
+		min-height: 0;
+		& > * {
+			min-width: 0;
+			width: 100%;
+		}
+	}
+	#my-property-page {
+		.property-list-box .tab-name-box {
+			overflow-x: auto;
+			gap: 8px;
+		}
+		.list-box {
+			min-height: 0;
+		}
+	}
+
+	// ---- My articles ----
+	#my-articles-page .article-list-box {
+		flex-direction: column;
+		gap: 16px;
+		& > * {
+			width: 100% !important;
+		}
+	}
+
+	// ---- Write article (Toast editor) ----
+	#write-article-page {
+		.right-wrap {
+			width: 100%;
+		}
+		.select,
+		.input-tit,
+		.form_row,
+		.MuiTextField-root,
+		.MuiFormControl-root {
+			width: 100% !important;
+		}
+		.MuiStack-root[style] {
+			margin: 16px 0 !important;
+			flex-direction: column !important;
+			gap: 12px;
+		}
+		.toastui-editor-defaultUI {
+			height: 420px !important;
+		}
+	}
+
+	// ---- Followers / followings ----
+	#member-follows-page .follows-list-box {
+		.listing-title-box {
+			display: none;
+		}
+		.follows-card-box {
+			flex-direction: column;
+			align-items: stretch;
+			height: auto;
+			gap: 12px;
+			padding: 16px;
+			.info,
+			.details-box,
+			.action-box {
+				width: 100%;
+			}
+			.details-box {
+				justify-content: space-between;
+			}
+		}
+	}
+
+	// ---- Add bike / add part ----
+	#add-property-page {
+		.tabs-box {
+			overflow-x: auto;
+			gap: 8px;
+		}
+		.config {
+			width: 100%;
+			padding: 20px 16px;
+			.config-row {
+				flex-direction: column;
+				gap: 16px;
+			}
+			.description-box .buttons-row {
+				flex-wrap: wrap;
+				gap: 12px;
+				.prev-button,
+				.next-button {
+					width: 100%;
+				}
+			}
+		}
+	}
+}

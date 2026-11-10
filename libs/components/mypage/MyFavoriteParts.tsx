@@ -49,9 +49,7 @@ const MyFavoriteParts: NextPage = () => {
 		}
 	};
 
-	if (device === 'mobile') {
-		return <div>MOTOPRESTO MY FAVORITE PARTS MOBILE</div>;
-	} else {
+	{
 		return (
 			<div id="my-favorites-page">
 				<Stack className="main-title-box">

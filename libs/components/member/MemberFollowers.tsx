@@ -69,9 +69,7 @@ const MemberFollowers = (props: MemberFollowsProps) => {
 	};
 
 
-	if (device === 'mobile') {
-		return <div>MOTOPRESTO FOLLOWS MOBILE</div>;
-	} else {
+	{
 		return (
 			<div id="member-follows-page">
 				<Stack className="main-title-box">

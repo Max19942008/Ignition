@@ -67,9 +67,7 @@ const MemberFollowings = (props: MemberFollowingsProps) => {
 		setFollowInquiry({ ...followInquiry });
 	};
 
-	if (device === 'mobile') {
-		return <div> FOLLOWINGS MOBILE</div>;
-	} else {
+	{
 		return (
 			<div id="member-follows-page">
 				<Stack className="main-title-box">

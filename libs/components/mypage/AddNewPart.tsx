@@ -188,9 +188,7 @@ const AddPart = ({ initialValues, ...props }: any) => {
 		router.back();
 	}
 
-	if (device === 'mobile') {
-		return <div>ADD NEW PART MOBILE PAGE</div>;
-	} else {
+	{
 		return (
 			<div id="add-property-page">
 				<Stack className="main-title-box">

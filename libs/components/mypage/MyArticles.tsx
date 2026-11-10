@@ -70,10 +70,7 @@ const MyArticles: NextPage = ({ initialInput, ...props }: T) => {
 				}
 			};
 
-	if (device === 'mobile') {
-		return <>ARTICLE PAGE MOBILE</>;
-	} else
-		return (
+	return (
 			<div id="my-articles-page">
 				<Stack className="main-title-box">
 					<Stack className="right-box">

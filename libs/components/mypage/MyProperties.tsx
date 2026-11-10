@@ -93,9 +93,7 @@ const MyProperties: NextPage = ({ initialInput, ...props }: any) => {
 		router.back();
 	}
 
-	if (device === 'mobile') {
-		return <div>MOTOPRESTO PROPERTIES MOBILE</div>;
-	} else {
+	{
 		return (
 			<div id="my-property-page">
 				<Stack className="main-title-box">
