@@ -1,19 +1,43 @@
-// Phone layout for the "My page" sections. The sections reuse the PC markup and
-// styles (scoped to #pc-wrap, #mobile-wrap); this file only stacks the wide rows.
 #mobile-wrap {
 	#my-page {
 		.container {
 			width: 100%;
 			padding: 0 16px;
 		}
-		.my-page .back-frame .main-config,
-		.my-page .back-frame .main-config .list-config {
-			width: 100%;
-			min-width: 0;
-			margin: 0;
+		.my-page .back-frame {
+			padding: 14px 12px;
+			.main-config,
+			.main-config .list-config {
+				width: 100%;
+				min-width: 0;
+				margin: 0;
+			}
+		}
+		// Active menu item: white text and the white icon as is.
+		.my-page .back-frame .left-config .sections .section {
+			// The menu sets a fixed inline height (153px / 360px) that is too short.
+			height: auto !important;
+			margin-top: 0 !important;
+			.title {
+				margin: 18px 0 8px;
+			}
+			.sub-section .focus {
+				// !important: MUI's Typography colour otherwise wins here.
+				.sub-title,
+				p {
+					color: #ffffff !important;
+				}
+				.com-icon {
+					filter: none !important;
+				}
+			}
 		}
 	}
+}
 
+// Same weight as the PC rules (#wrap #my-page #section) so these win on phones.
+#mobile-wrap #my-page,
+#mobile-wrap #member-page {
 	// Common section header: title on top, counters / button under it.
 	#my-profile-page,
 	#my-favorites-page,
@@ -60,12 +84,29 @@
 			align-items: flex-start;
 			gap: 16px;
 		}
+		.top-box .photo-box .image-big-box {
+			.image-box {
+				flex-shrink: 0;
+				width: 150px;
+				height: 150px;
+			}
+			.upload-big-box {
+				align-self: flex-start;
+			}
+		}
 		.small-input-box {
 			flex-direction: column;
 			gap: 16px;
 			.input-box {
 				width: 100%;
+				input {
+					width: 100% !important;
+				}
 			}
+		}
+		.address-box input,
+		.about-me-box textarea {
+			width: 100% !important;
 		}
 		.address-box,
 		.about-me-box {
