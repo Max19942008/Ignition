@@ -260,6 +260,15 @@ const PropertyDetail: NextPage = ({ initialComment, ...props }: any) => {
 
    /** RENDER **/
 
+	// City and street on one line; skip the city if the address already starts with it.
+	const city = property?.propertyLocation ? t(property.propertyLocation) : '';
+	const street = property?.propertyAddress?.trim() ?? '';
+	const fullAddress = !street
+		? city
+		: street.toLowerCase().startsWith(city.toLowerCase())
+			? street
+			: `${city}, ${street}`;
+
 	if (device === 'mobile') {
 		return (
 			<div id={'property-detail-page'}>
@@ -485,48 +494,27 @@ const PropertyDetail: NextPage = ({ initialComment, ...props }: any) => {
 									</Stack>
 									<Stack className={'bottom'}>
 										<Typography className={'title'}>{t('Bike Details')}</Typography>
+										{/* Only what the spec cards and price card above don't already show. */}
 										<Stack className={'info-box'}>
 											<Stack className={'left'}>
 												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Price')}</Typography>
-													<Typography className={'data'}>${formatterStr(property?.propertyPrice)}</Typography>
-												</Box>
-												<Box component={'div'} className={'info'}>
 													<Typography className={'title'}>{t('Location')}</Typography>
-													<Typography className={'data'}>{property?.propertyLocation ? t(property.propertyLocation) : ''}</Typography>
-												</Box>
-												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Address')}</Typography>
-													<Typography className={'data'}>{property?.propertyAddress} </Typography>
-												</Box>
-												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Engine')}</Typography>
-													<Typography className={'data'}>{property?.propertyEngineCc || 0} CC</Typography>
+													<Typography className={'data'}>{fullAddress}</Typography>
 												</Box>
 											</Stack>
 											<Stack className={'right'}>
 												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Year')}</Typography>
-													<Typography className={'data'}>{moment(property?.createdAt).format('YYYY')}</Typography>
-												</Box>
-												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Bike Type')}</Typography>
-													<Typography className={'data'}>{t(property?.propertyType || 'N/A')}</Typography>
-												</Box>
-												<Box component={'div'} className={'info'}>
 													<Typography className={'title'}>{t('Condition')}</Typography>
 													<Typography className={'data'}>{property?.propertyCondition ? t(property.propertyCondition) : ''}</Typography>
 												</Box>
-												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Options')}</Typography>
-													<Typography className={'data'}>
-														{property?.propertyBarter 
-															? t('Barter') 
-															: property?.propertyRent 
-																? t('Rent Available') 
-																: t('Rent Available')}
-													</Typography>
-												</Box>
+												{(property?.propertyBarter || property?.propertyRent) && (
+													<Box component={'div'} className={'info'}>
+														<Typography className={'title'}>{t('Options')}</Typography>
+														<Typography className={'data'}>
+															{property?.propertyBarter ? t('Barter') : t('Rent Available')}
+														</Typography>
+													</Box>
+												)}
 											</Stack>
 										</Stack>
 									</Stack>
@@ -879,49 +867,27 @@ const PropertyDetail: NextPage = ({ initialComment, ...props }: any) => {
 									</Stack>
 									<Stack className={'bottom'}>
 										<Typography className={'title'}>{t('Bike Details')}</Typography>
+										{/* Only what the spec cards and price card above don't already show. */}
 										<Stack className={'info-box'}>
 											<Stack className={'left'}>
 												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Price')}</Typography>
-													<Typography className={'data'}>${formatterStr(property?.propertyPrice)}</Typography>
-												</Box>
-													<Box component={'div'} className={'info'}>
 													<Typography className={'title'}>{t('Location')}</Typography>
-													<Typography className={'data'}>{property?.propertyLocation ? t(property.propertyLocation) : ''}</Typography>
-												</Box>
-												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Address')}</Typography>
-													<Typography className={'data'}>{property?.propertyAddress} </Typography>
-												</Box>
-												
-												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Engine')}</Typography>
-													<Typography className={'data'}>{property?.propertyEngineCc || 0} CC</Typography>
+													<Typography className={'data'}>{fullAddress}</Typography>
 												</Box>
 											</Stack>
 											<Stack className={'right'}>
 												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Year')}</Typography>
-													<Typography className={'data'}>{moment(property?.createdAt).format('YYYY')}</Typography>
-												</Box>
-												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Bike Type')}</Typography>
-													<Typography className={'data'}>{t(property?.propertyType || 'N/A')}</Typography>
-												</Box>
-											  <Box component={'div'} className={'info'}>
 													<Typography className={'title'}>{t('Condition')}</Typography>
 													<Typography className={'data'}>{property?.propertyCondition ? t(property.propertyCondition) : ''}</Typography>
 												</Box>
-												<Box component={'div'} className={'info'}>
-													<Typography className={'title'}>{t('Options')}</Typography>
-													<Typography className={'data'}>
-														{property?.propertyBarter 
-															? t('Barter') 
-															: property?.propertyRent 
-																? t('Rent Available') 
-																: t('Rent Available')}
-													</Typography>
-												</Box>
+												{(property?.propertyBarter || property?.propertyRent) && (
+													<Box component={'div'} className={'info'}>
+														<Typography className={'title'}>{t('Options')}</Typography>
+														<Typography className={'data'}>
+															{property?.propertyBarter ? t('Barter') : t('Rent Available')}
+														</Typography>
+													</Box>
+												)}
 											</Stack>
 										</Stack>
 									</Stack>

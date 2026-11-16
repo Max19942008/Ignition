@@ -376,3 +376,41 @@
 		max-width: 100%;
 	}
 }
+
+/* Detail pages on phones: the price card sits right under the photo, so the
+   price on the photo would show the same number twice. */
+#mobile-wrap .image-price-overlay {
+	display: none !important;
+}
+
+/* Detail tables on phones, same as the app: small label on the left, the
+   value takes the rest of the row and wraps instead of being cut off. */
+#mobile-wrap #property-detail-page .prop-desc-config .bottom .info-box {
+	gap: 20px !important;
+
+	.left,
+	.right {
+		min-width: 0 !important;
+		flex-basis: 100% !important;
+	}
+
+	.info {
+		gap: 12px;
+		padding: 22px 26px !important;
+
+		.title {
+			flex-shrink: 0;
+			font-size: 12.5px !important;
+			font-weight: 700 !important;
+			letter-spacing: 1.2px !important;
+		}
+
+		.data {
+			flex: 1;
+			min-width: 0;
+			font-size: 17px !important;
+			text-align: right;
+			overflow-wrap: anywhere;
+		}
+	}
+}

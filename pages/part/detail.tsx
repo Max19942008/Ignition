@@ -357,36 +357,21 @@ const PartDetail: NextPage = ({ ...props }: any) => {
 								</Stack>
 								<Stack className={'bottom'}>
 									<Typography className={'title'}>{t('Details')}</Typography>
+									{/* Category, type, condition and stock are spec cards above; price is the price card. */}
 									<Stack className={'info-box'}>
 										<Stack className={'left'}>
-											<Box component={'div'} className={'info'}>
-												<Typography className={'title'}>{t('Price')}</Typography>
-												<Typography className={'data'}>${formatterStr(part?.partPrice)}</Typography>
-											</Box>
 											<Box component={'div'} className={'info'}>
 												<Typography className={'title'}>{t('Location')}</Typography>
 												<Typography className={'data'}>{part?.partLocation ? t(part.partLocation) : ''}</Typography>
 											</Box>
-											<Box component={'div'} className={'info'}>
-												<Typography className={'title'}>{t('Category')}</Typography>
-												<Typography className={'data'}>{categoryLabel}</Typography>
-											</Box>
 										</Stack>
 										<Stack className={'right'}>
-											<Box component={'div'} className={'info'}>
-												<Typography className={'title'}>{t('Type')}</Typography>
-												<Typography className={'data'}>{part?.partType ? t(part.partType) : ''}</Typography>
-											</Box>
-											<Box component={'div'} className={'info'}>
-												<Typography className={'title'}>{t('Condition')}</Typography>
-												<Typography className={'data'}>{part?.partCondition ? t(part.partCondition) : ''}</Typography>
-											</Box>
-											<Box component={'div'} className={'info'}>
-												<Typography className={'title'}>{t('In Stock')}</Typography>
-												<Typography className={'data'}>
-													{part?.partStockCount ?? 0} {t('pcs')}
-												</Typography>
-											</Box>
+											{part?.partBarter && (
+												<Box component={'div'} className={'info'}>
+													<Typography className={'title'}>{t('Options')}</Typography>
+													<Typography className={'data'}>{t('Barter')}</Typography>
+												</Box>
+											)}
 										</Stack>
 									</Stack>
 								</Stack>
