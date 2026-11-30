@@ -5,7 +5,7 @@ import { Button, Stack, Typography } from '@mui/material';
 import useDeviceDetect from '../../hooks/useDeviceDetect';
 import { useTranslation } from 'next-i18next';
 import { PropertyLocation, PropertyType, PropertyBrand, PropertyCondition } from '../../enums/property.enum';
-import { REACT_APP_API_URL } from '../../config';
+import { MAX_IMAGES, REACT_APP_API_URL } from '../../config';
 import { PropertyInput } from '../../types/property/property.input';
 import axios from 'axios';
 import { getJwtToken } from '../../auth';
@@ -76,7 +76,7 @@ const AddProperty = ({ initialValues, ...props }: any) => {
 			const selectedFiles = inputRef.current.files;
 
 			if (selectedFiles.length == 0) return false;
-			if (selectedFiles.length > 5) throw new Error('Cannot upload more than 5 images!');
+			if (selectedFiles.length > MAX_IMAGES) throw new Error(`Cannot upload more than ${MAX_IMAGES} images!`);
 
 			formData.append(
 				'operations',
@@ -85,20 +85,16 @@ const AddProperty = ({ initialValues, ...props }: any) => {
 						imagesUploader(files: $files, target: $target)
 				  }`,
 					variables: {
-						files: [null, null, null, null, null],
+						files: Array.from({ length: selectedFiles.length }, () => null),
 						target: 'property',
 					},
 				}),
 			);
 			formData.append(
 				'map',
-				JSON.stringify({
-					'0': ['variables.files.0'],
-					'1': ['variables.files.1'],
-					'2': ['variables.files.2'],
-					'3': ['variables.files.3'],
-					'4': ['variables.files.4'],
-				}),
+				JSON.stringify(
+					Object.fromEntries(Array.from({ length: selectedFiles.length }, (_, i) => [`${i}`, [`variables.files.${i}`]])),
+				),
 			);
 			for (const key in selectedFiles) {
 				if (/^\d+$/.test(key)) formData.append(`${key}`, selectedFiles[key]);

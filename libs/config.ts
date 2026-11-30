@@ -26,3 +26,6 @@ export const topPropertyRank = 2;
 export const availablePartOptions = ['partBarter'];
 export const topPartRank = 2;
 export const partPriceRange = [0, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000];
+
+/** Max photos per listing (backend graphqlUploadExpress maxFiles must match). */
+export const MAX_IMAGES = 15;
